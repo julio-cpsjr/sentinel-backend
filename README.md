@@ -21,7 +21,7 @@ Substituir processos baseados em formulários por uma solução backend moderna,
 
 A aplicação segue princípios de arquitetura em camadas e boas práticas de desenvolvimento backend.
 
-sentinel-api/ <br/>
+sentinel-backend/ <br/>
 ├── config/ → Configurações da aplicação <br/>
 ├── controller/ → Camada de entrada (REST) <br/>
 ├── service/ → Regras de negócio <br/>
