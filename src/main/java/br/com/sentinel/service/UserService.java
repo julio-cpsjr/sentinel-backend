@@ -26,7 +26,7 @@ public class UserService {
     public void delete(Long id) {
         userRepository.deleteById(id);
     }
-    public User update(Long id, User user) {
+    public User update(Long id,User user) {
         user.setId(id);
         user.setName(user.getName());
         user.setEmail(user.getEmail());

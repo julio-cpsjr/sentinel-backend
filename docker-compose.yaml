@@ -1,0 +1,28 @@
+services:
+  app:
+    image: eclipse-temurin:17-jdk-jammy
+    container_name: sentinel-backend
+    volumes:
+      - ./target/app.jar:/app/app.jar
+    command: ["java", "-jar", "/app/app.jar"]
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/sentinel_db
+      SPRING_DATASOURCE_USERNAME: docker
+      SPRING_DATASOURCE_PASSWORD: 159357
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    networks:
+      - minha-rede
+
+networks:
+  minha-rede:
+    ipam:
+      driver: bridge
+      config:
+        - subnet: 172.18.0.0/16
+          ip_range: 172.18.0.0/24
+          aux_addresses:
+              host1: 172.18.0.10
+          gateway: 172.18.0.1
+    external: true
